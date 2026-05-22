@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── RESET & ROOT ─────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f0f4f8;--sur:#fff;--sur2:#f7fafc;--bdr:#e2e8f0;--bdr2:#cbd5e0;
+  --gd:#1a6b3c;--gm:#2d8a52;--gl:#38a169;--gli:#68d391;--gp:#c6f6d5;--gu:#f0fff4;
+  --t1:#1a202c;--t2:#4a5568;--t3:#718096;--t4:#a0aec0;
+  --blue:#3182ce;--ora:#dd6b20;--red:#c53030;--pur:#9f7aea;
+  --rad:14px;--rsm:9px;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  /* iOS safe area support */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── BASE ─────────────────────────────────────────────────────────────────── */
+html{
+  /* Prevent font size inflation on iOS landscape */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body{
+  background:var(--bg);
+  color:var(--t1);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  min-height:100vh;
+  /* iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── INPUTS & SELECTS ─────────────────────────────────────────────────────── */
+input,select{
+  width:100%;
+  padding:10px 13px;
+  background:var(--sur);
+  border:1.5px solid var(--bdr2);
+  border-radius:var(--rsm);
+  color:var(--t1);
+  /* iOS: min 16px prevents zoom on focus */
+  font-size:16px;
+  outline:none;
+  font-family:inherit;
+  transition:border .15s;
+  -webkit-appearance:none;
+  appearance:none;
+  /* Remove iOS inner shadow */
+  -webkit-box-shadow:none;
+  box-shadow:none;
+}
+input:focus,select:focus{
+  border-color:var(--gl);
+  box-shadow:0 0 0 3px rgba(56,161,105,.12);
+}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Custom select arrow */
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  padding-right:34px;
+  cursor:pointer;
+}
+
+/* ── BUTTONS ──────────────────────────────────────────────────────────────── */
+button{
+  cursor:pointer;
+  font-family:inherit;
+  border:1.5px solid var(--bdr2);
+  background:var(--sur);
+  color:var(--t2);
+  border-radius:var(--rsm);
+  padding:8px 16px;
+  font-size:14px;
+  font-weight:500;
+  transition:background .15s, color .15s, border-color .15s;
+  /* iOS: prevent touch delays */
+  touch-action:manipulation;
+  /* Minimum touch target 44px */
+  min-height:44px;
+  -webkit-appearance:none;
+}
+button:active{opacity:.85}
+
+/* ── HEADER ───────────────────────────────────────────────────────────────── */
+#hdr{
+  background:linear-gradient(135deg,#1a6b3c,#2d8a52 55%,#1e7a46);
+  padding:14px 18px;
+  /* Respect iOS notch */
+  padding-top:calc(14px + var(--safe-top));
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+  position:sticky;
+  top:0;
+  /* iOS sticky needs this */
+  top: var(--safe-top);
+  z-index:100;
+}
+#hdr .ico{
+  width:42px;height:42px;
+  background:rgba(255,255,255,.15);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+#hdr .sub{font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,.6);text-transform:uppercase;font-weight:500}
+#hdr h1{font-size:17px;font-weight:700;color:#fff;line-height:1.2}
+#hdr p{font-size:11px;color:rgba(255,255,255,.65)}
+
+/* ── TABS ─────────────────────────────────────────────────────────────────── */
+#tabs{
+  display:none;
+  background:var(--sur);
+  border-bottom:2px solid var(--bdr);
+  position:sticky;
+  top:calc(70px + var(--safe-top));
+  z-index:99;
+}
+.tb{
+  flex:1;
+  padding:13px 8px;
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  background:transparent;
+  color:var(--t3);
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  margin-bottom:-2px;
+  transition:all .2s;
+  min-height:44px;
+}
+.tb.on{color:var(--gd);border-bottom-color:var(--gl)}
+
+/* ── LAYOUT ───────────────────────────────────────────────────────────────── */
+#wrap{display:flex;max-width:1320px;margin:0 auto}
+#left{
+  flex:1;
+  padding:20px 22px;
+  overflow-y:auto;
+  max-height:calc(100vh - 70px);
+  -webkit-overflow-scrolling:touch;
+}
+#right{
+  width:410px;
+  padding:20px 18px;
+  background:var(--sur);
+  height:calc(100vh - 70px);
+  overflow-y:auto;
+  position:sticky;
+  top:70px;
+  border-left:1px solid var(--bdr);
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ── SECTIONS ─────────────────────────────────────────────────────────────── */
+.sec{margin-bottom:16px;background:var(--sur);border-radius:var(--rad);padding:16px 18px;box-shadow:var(--sh);border:1px solid var(--bdr)}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.sh .ico{width:30px;height:30px;border-radius:8px;background:var(--gp);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sh .ttl{font-size:13px;font-weight:700;color:var(--gd)}
+.sl{flex:1;height:1px;background:var(--bdr)}
+.lbl{font-size:12px;color:var(--t3);margin-bottom:5px;font-weight:600;letter-spacing:.3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── CALIDAD ──────────────────────────────────────────────────────────────── */
+.cw{display:flex;border-radius:var(--rsm);overflow:hidden;border:1.5px solid var(--bdr2);margin-top:10px}
+.cb{
+  flex:1;
+  padding:13px 8px;
+  text-align:center;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+  background:var(--sur);
+  color:var(--t3);
+  border:none;
+  font-family:inherit;
+  touch-action:manipulation;
+  transition:all .15s;
+  min-height:44px;
+}
+.cb:not(:last-child){border-right:1.5px solid var(--bdr2)}
+.cb.q1on{background:var(--gl);color:#fff}
+.cb.q2on{background:#dd6b20;color:#fff}
+.ci{margin-top:8px;padding:9px 12px;border-radius:var(--rsm);font-size:12px;font-weight:500}
+.ci.q1{background:var(--gu);border:1px solid var(--gp);color:var(--gd)}
+.ci.q2{background:#fffaf0;border:1px solid #fbd38d;color:#c05621}
+
+/* ── TOGGLE ───────────────────────────────────────────────────────────────── */
+.tw{display:flex;align-items:center;gap:10px;margin-top:12px}
+.tog{
+  width:44px;height:26px;
+  border-radius:13px;
+  cursor:pointer;
+  position:relative;
+  flex-shrink:0;
+  border:2px solid var(--bdr2);
+  background:var(--bdr);
+  transition:all .2s;
+  /* iOS: ensure tappable */
+  touch-action:manipulation;
+}
+.tok{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--t4);transition:all .2s}
+.tog.on{background:var(--gl);border-color:var(--gl)}
+.tog.on .tok{left:22px;background:#fff}
+.tw label{font-size:13px;color:var(--t2);font-weight:500;cursor:pointer}
+
+/* ── CHECK CARDS ──────────────────────────────────────────────────────────── */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{
+  padding:12px 13px;
+  border-radius:var(--rsm);
+  cursor:pointer;
+  border:1.5px solid var(--bdr);
+  background:var(--sur2);
+  -webkit-user-select:none;
+  user-select:none;
+  touch-action:manipulation;
+  transition:all .18s;
+  min-height:44px;
+}
+.cc.on{background:var(--sur)}
+.cbox{
+  width:20px;height:20px;
+  border-radius:4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;
+  border:2px solid var(--bdr2);
+  transition:all .18s;
+  vertical-align:middle;
+  margin-right:7px;
+  flex-shrink:0;
+}
+.clbl{font-size:13px;color:var(--t2);font-weight:600}
+.cprm{margin-top:5px;margin-left:27px;font-size:11px;font-weight:700;color:var(--t4)}
+.cc-full{grid-column:1/-1}
+.cert-ops{display:flex;gap:8px;margin-top:8px;margin-left:27px}
+.cop{
+  flex:1;
+  padding:10px;
+  border-radius:7px;
+  border:1.5px solid var(--bdr2);
+  cursor:pointer;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  background:var(--sur);
+  color:var(--t3);
+  transition:all .15s;
+  touch-action:manipulation;
+  min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.cop.ap{background:var(--gl);border-color:var(--gl);color:#fff}
+.cop.af{background:#5a67d8;border-color:#5a67d8;color:#fff}
+
+/* ── PRICE INFO ───────────────────────────────────────────────────────────── */
+.pi{margin-top:12px;padding:12px 14px;background:var(--gu);border-radius:var(--rsm);border:1px solid var(--gp)}
+.pi .pl{color:var(--gd);font-size:11px;font-weight:700;margin-bottom:4px}
+
+/* ── CLIENT EXTRAS ────────────────────────────────────────────────────────── */
+.cer{display:grid;grid-template-columns:1fr 100px 44px;gap:6px;align-items:center;margin-bottom:8px}
+.cer input{padding:10px;font-size:16px}
+.btn-add{
+  background:var(--gu);border-color:var(--gli);color:var(--gd);
+  padding:13px 14px;font-size:13px;font-weight:700;
+  margin-top:10px;width:100%;border-radius:var(--rsm);
+  min-height:44px;
+}
+.btn-del{
+  background:#fff5f5;border:1.5px solid #fc8181;color:var(--red);
+  border-radius:7px;width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;padding:0;
+}
+
+/* ── TARIFF TABLE ─────────────────────────────────────────────────────────── */
+.ttbl{width:100%;border-collapse:collapse;font-size:11px;border-radius:8px;overflow:hidden;border:1px solid var(--bdr)}
+.ttbl th{padding:8px 10px;text-align:left;color:var(--gd);font-weight:700;background:var(--gp)}
+.ttbl th:last-child{text-align:right}
+.ttbl td{padding:8px 10px;color:var(--t2)}
+.ttbl td:last-child{text-align:right;font-weight:700;font-family:'DM Mono',monospace}
+.ttbl tr:nth-child(even){background:var(--sur2)}
+.ttbl tr.hi td{background:var(--gp);color:var(--gd)}
+
+/* ── RESULTS ──────────────────────────────────────────────────────────────── */
+#rlbl{font-size:10px;letter-spacing:2.5px;color:var(--gl);text-transform:uppercase;margin-bottom:14px;font-weight:700}
+#rempty{text-align:center;padding:50px 20px}
+#rempty .big{font-size:42px;margin-bottom:12px}
+#rempty p{font-size:12px;line-height:1.7;color:var(--t3)}
+#rcontent{display:none}
+
+/* ── GAUGE ────────────────────────────────────────────────────────────────── */
+#gw{text-align:center;background:var(--sur2);border-radius:var(--rad);padding:14px 12px 6px;border:1px solid var(--bdr);margin-bottom:12px}
+#gval{font-size:26px;font-weight:800;margin-top:-26px;text-align:center;font-family:'DM Mono',monospace}
+#gsub{font-size:10px;color:var(--t3);letter-spacing:1.5px;text-align:center;margin-bottom:2px;font-weight:600}
+
+/* ── PRICE CARDS ──────────────────────────────────────────────────────────── */
+.pc{margin-bottom:10px;padding:14px 16px;border-radius:var(--rad);border:2px solid}
+.pc .pl{font-size:11px;font-weight:700;margin-bottom:2px}
+.pc .ps{font-size:10px;margin-bottom:4px}
+.pc .pv{font-size:26px;font-weight:800;font-family:'DM Mono',monospace}
+.pc .pu{font-size:13px;margin-left:3px;font-weight:500}
+.pcm{background:linear-gradient(135deg,var(--gu),#e6ffee);border-color:var(--gli)}
+.pcs{background:var(--sur2);border-color:var(--bdr)}
+
+/* ── DESGLOSE ─────────────────────────────────────────────────────────────── */
+.db{padding:13px 14px;background:var(--sur2);border-radius:var(--rsm);border:1px solid var(--bdr);margin-top:10px}
+.db .dt{font-size:10px;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.dl{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.dl .dk{font-size:11px;color:var(--t2)}
+.dl .dv{font-size:11px;font-weight:700;font-family:'DM Mono',monospace}
+.hr{border:none;border-top:1px solid var(--bdr);margin:8px 0}
+.hrd{border:none;border-top:1.5px dashed var(--bdr2);margin:7px 0}
+
+/* ── INFO BOXES ───────────────────────────────────────────────────────────── */
+.ib{padding:12px 14px;background:var(--sur2);border-radius:var(--rsm);border:1px solid var(--bdr);margin-top:10px}
+.ib .il{color:var(--t3);font-size:10px;margin-bottom:5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.ir{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px}
+.ir span:first-child{color:var(--t2)}
+.mn{font-family:'DM Mono',monospace;font-weight:700}
+
+/* ── EBITDA PEDIDO ────────────────────────────────────────────────────────── */
+#epbox{background:linear-gradient(135deg,var(--gu),#e6ffee);border:2px solid var(--gli)}
+
+/* ── PRINT BTN ────────────────────────────────────────────────────────────── */
+.pbtn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--gd),var(--gl));
+  color:#fff;border:none;border-radius:var(--rsm);
+  font-size:15px;font-weight:700;cursor:pointer;
+  margin-top:12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 2px 8px rgba(45,138,82,.35);
+  touch-action:manipulation;
+  min-height:50px;
+  /* iOS: safe area bottom padding */
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── PRINT ────────────────────────────────────────────────────────────────── */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #hdr{background:#2d8a52!important}
+  #right{position:relative!important;height:auto!important;width:100%!important;border:none;padding:20px}
+  #left,#tabs,.pbtn,#rempty{display:none!important}
+  #rcontent{display:block!important}
+  #wrap{display:block}
+  .pcm{background:#e6ffee!important}
+  .phdr,.pparams{display:block!important}
+}
+.phdr{display:none}
+.pparams{display:none;margin-bottom:14px;padding:12px 14px;background:var(--sur2);border-radius:var(--rsm);border:1px solid var(--bdr)}
+
+/* ── REVISION ITEMS ───────────────────────────────────────────────────────── */
+.rev-item{padding:12px 14px;border-radius:var(--rsm);border:1.5px solid var(--bdr2);margin-bottom:10px;background:var(--sur2);transition:all .2s}
+.rev-item.applied{background:var(--gu);border-color:var(--gli)}
+.rev-item.applied-neg{background:#fffaf0;border-color:#fbd38d}
+.rev-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-pct-wrap{position:relative;flex:1;min-width:120px}
+.rev-pct-wrap input{padding-right:36px}
+.rev-pct-sym{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:14px;font-weight:700;pointer-events:none}
+.rev-apply{background:var(--gd);border-color:var(--gd);color:#fff;font-weight:700;padding:10px 18px;font-size:13px;white-space:nowrap;min-height:44px}
+.rev-locked{font-size:11px;color:var(--t3);line-height:1.5;margin-top:8px;padding:8px 10px;background:rgba(0,0,0,.03);border-radius:6px;border:1px solid var(--bdr)}
+.rev-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700;margin-left:6px}
+.rev-badge.up{background:var(--gp);color:var(--gd)}
+.rev-badge.dn{background:#fef3c7;color:#92400e}
+
+/* ── MOBILE ───────────────────────────────────────────────────────────────── */
+@media(max-width:700px){
+  #tabs{display:flex}
+  #wrap{flex-direction:column}
+  #left{
+    max-height:none;
+    padding:12px;
+    overflow:visible;
+    /* Add bottom padding for content + safe area */
+    padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  #right{
+    width:100%;height:auto;
+    position:relative;top:0;
+    border-left:none;border-top:1px solid var(--bdr);
+    padding:14px 12px;
+    padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .panel{display:none}.panel.on{display:block}
+  #hdr{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top, 0px))}
+  #tabs{top:calc(64px + env(safe-area-inset-top, 0px))}
+  .g2{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+  /* Larger tap targets for mobile */
+  .cb{padding:13px 8px;font-size:14px}
+  .sec{padding:14px}
+  /* Bigger font on mobile result numbers */
+  .pc .pv{font-size:24px}
+  #gval{font-size:24px}
+}
+
+/* ── EXTRA SMALL ──────────────────────────────────────────────────────────── */
+@media(max-width:380px){
+  .rev-row{flex-direction:column;align-items:stretch}
+  .rev-apply{width:100%}
+  .cert-ops{flex-direction:column}
+}

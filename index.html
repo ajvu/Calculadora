@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<!-- iOS: do NOT use maximum-scale=1 as it prevents pinch-zoom accessibility;
+     use interactive-widget instead for keyboard handling -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+
+<!-- ── PWA META TAGS ─────────────────────────────────────────────────── -->
+<meta name="theme-color" content="#1a6b3c"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<!-- iOS specific PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Precio Madera"/>
+<!-- iOS icons (generated via SVG data URIs since we have no image assets) -->
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="apple-touch-icon" sizes="152x152" href="icon-192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png"/>
+<link rel="apple-touch-icon" sizes="167x167" href="icon-192.png"/>
+
+<!-- ── MANIFEST ──────────────────────────────────────────────────────── -->
+<link rel="manifest" href="manifest.json"/>
+
+<!-- ── FAVICON ───────────────────────────────────────────────────────── -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b3c'/><text y='.9em' font-size='80' x='10'>🪵</text></svg>"/>
+
+<title>Calculadora Precio · Sonae Arauco Cuéllar</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="hdr">
+  <div class="ico">🪵</div>
+  <div>
+    <div class="sub">SONAE ARAUCO · CUÉLLAR</div>
+    <h1>Calculadora de Precio de Venta</h1>
+    <p>Madera serrada · Precio y rentabilidad</p>
+  </div>
+</div>
+
+<div id="tabs">
+  <button class="tb on" onclick="showTab('form')">📋 Formulario</button>
+  <button class="tb" onclick="showTab('result')">📊 Resultado</button>
+</div>
+
+<div id="wrap">
+<!-- ══════════════ PANEL IZQUIERDO ══════════════ -->
+<div id="left" class="panel on">
+
+  <!-- 1. CLIENTE -->
+  <div class="sec">
+    <div class="sh"><div class="ico">🚚</div><span class="ttl">1. Cliente &amp; Transporte</span><div class="sl"></div></div>
+    <div class="lbl">Cliente</div>
+    <select id="sel-cliente" onchange="onCliente()">
+      <option value="">— Selecciona un cliente —</option>
+      <option value="26.47">ADCA AGROINDUSTRIAL,S.L. (83534)</option>
+      <option value="28.04">ALCOPALET LOS ALCORES,S.L. (82780)</option>
+      <option value="0">ASTURIANA DE LAMINADOS,S.A. (83755)</option>
+      <option value="22.74">BIOGLOBAL ECOLOGIC,S.L. (81994)</option>
+      <option value="11.20">CABALLERO HERMANOS AMF S.L. (6902)</option>
+      <option value="0">CASTAÑO LEON S.L. (20543)</option>
+      <option value="28.04">COOP.ENV.CAÑADA DEL ROSAL,S.C.A. (2643)</option>
+      <option value="0">CUSTOM PALLET,S.L. (77375)</option>
+      <option value="23.20">DERVOHAUS,S.L (84737)</option>
+      <option value="0">DRAGOS SORIN TRASCAIAN (82620)</option>
+      <option value="0">EMBALATGES CASAJUANA,SLU. (85219)</option>
+      <option value="26.36">EMBALATGES FAURA, S.L. (5261)</option>
+      <option value="15.23">EMBALIGNOR,S.L (84648)</option>
+      <option value="0">ENVASES SAN ROQUE S.L. (25640)</option>
+      <option value="22.01">GLS CONSORCIO DEL HORMIGÓN (75298)</option>
+      <option value="0">GRUPO HENE, S.L. (75277)</option>
+      <option value="0">HERUSOLI, S.L. (5756)</option>
+      <option value="0">IMPROVING PACKAGING SOLUTIONS PLUS (82625)</option>
+      <option value="0">INDEPAL, S.L. (12997)</option>
+      <option value="22.73">INDUENVAS,S.L (83441) (Huesca)</option>
+      <option value="31.41">INDUENVAS,S.L (83441) (Málaga)</option>
+      <option value="25.00">INDUSMETAL TORRES, S.L. (84185)</option>
+      <option value="18.92">INDUSTRIAS TECNICAS DEL PALET,S.L. (81489)</option>
+      <option value="0">JOVIPAL PALETS S.L. (24368)</option>
+      <option value="20.86">LANA S.COOP (85732)</option>
+      <option value="13.00">LOGÍSTICA JOCLA,S.L. (71413)</option>
+      <option value="0">MADERAS ORUE,S.A. (85801)</option>
+      <option value="4.79">MADERAS Y EMBLAJES BARTOLOME S.L. (25367)</option>
+      <option value="0">MANTENIPAL,S.L. (85238)</option>
+      <option value="0">MARIANO SANGUINO, S.A. (4640)</option>
+      <option value="20.54">Mª PILAR NAVARRO MEDINA (33240)</option>
+      <option value="0">PALETS DEL NORTE,S.L (80945)</option>
+      <option value="23.84">PALETS GIMENO, S.L. (71401)</option>
+      <option value="12.75">PALETS REMPAL,S.L. (84057)</option>
+      <option value="18.92">PALETS RUBIO, S.L.U. (74827)</option>
+      <option value="0">PALLET TAMA, S.L. (6588)</option>
+      <option value="0">PALT &amp; BOX RENT,S.L. (83661)</option>
+      <option value="16.00">PICOS DE URBION SOCIEDAD COOPERATIV (85735)</option>
+      <option value="11.20">RECICLAJE ECOLOGICO, S.L. (71217)</option>
+      <option value="0">TABLEPALT,S.L. (74019)</option>
+      <option value="20.27">TALAYA AMBRONA, S.L (85852)</option>
+      <option value="0">TAPIZADOS SEBYAN SL (84063)</option>
+      <option value="0">TRANSPORTES DAVID GARCÍA LÓPEZ, S.L (70621)</option>
+      <option value="0">UFP PALETS Y EMBALAJES,S.L. (84440)</option>
+      <option value="0">VIBODOORS,S.L. (83867)</option>
+      <optgroup label="── Clientes personalizados ──" id="og-custom" style="display:none"></optgroup>
+    </select>
+    <div id="trans-row" style="display:none;margin-top:10px;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;background:var(--gp);border:1px solid var(--gli);font-size:12px;gap:6px;font-weight:600">
+        <span style="color:var(--gd)">Transporte</span>
+        <span style="color:var(--gd)" id="trans-chip">—</span>
+      </span>
+      <button onclick="toggleTransEdit()" id="btn-te" style="font-size:13px;padding:8px 14px">Editar</button>
+    </div>
+    <div id="trans-edit-wrap" style="margin-top:10px;display:none">
+      <div class="lbl">Transporte personalizado (€/m³)</div>
+      <input type="number" id="inp-trans" placeholder="0,00" inputmode="decimal" oninput="calc()"/>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--bdr2)">
+      <div class="lbl" style="margin-bottom:8px">➕ Clientes personalizados</div>
+      <div id="cl-extra-list"></div>
+      <button class="btn-add" onclick="addExtra()">+ Añadir nuevo cliente</button>
+    </div>
+  </div>
+
+  <!-- 2. DIMENSIONES -->
+  <div class="sec">
+    <div class="sh"><div class="ico">📐</div><span class="ttl">2. Dimensiones &amp; Calidad</span><div class="sl"></div></div>
+    <div class="g2">
+      <div><div class="lbl">Ancho (mm)</div><input type="number" id="inp-ancho" placeholder="ej. 100" inputmode="decimal" oninput="calc()"/></div>
+      <div><div class="lbl">Espesor (mm)</div><input type="number" id="inp-espesor" placeholder="ej. 22" inputmode="decimal" oninput="calc()"/></div>
+    </div>
+    <div class="g2" style="margin-top:12px">
+      <div>
+        <div class="lbl">Largo nominal N (mm)</div>
+        <select id="inp-largo" onchange="calc()">
+          <option value="">— Selecciona —</option>
+          <option value="800">800 mm</option>
+          <option value="1000">1.000 mm</option>
+          <option value="1200">1.200 mm</option>
+          <option value="1600">1.600 mm</option>
+          <option value="2000">2.000 mm</option>
+          <option value="2400">2.400 mm</option>
+          <option value="2700">2.700 mm</option>
+          <option value="3000">3.000 mm</option>
+        </select>
+      </div>
+      <div><div class="lbl">Largo real R (mm)</div><input type="number" id="inp-largo-real" placeholder="ej. 2020" inputmode="decimal" oninput="calc()"/></div>
+    </div>
+    <div class="g2" style="margin-top:10px">
+      <div><div class="lbl">Unidades (pzas)</div><input type="number" id="inp-uds" placeholder="ej. 500" inputmode="decimal" oninput="calc()"/></div>
+      <div id="vol-badges" style="display:none;align-items:flex-end;padding-bottom:2px">
+        <div id="largo-badge" style="padding:7px 10px;border-radius:var(--rsm);font-size:11px;font-weight:700;line-height:1.5;border:1.5px solid;display:inline-block"></div>
+      </div>
+    </div>
+    <!-- Calidad -->
+    <div style="margin-top:14px">
+      <div class="lbl">Calidad del producto</div>
+      <div class="cw">
+        <button class="cb q1on" id="btn-1q" onclick="setCalidad(1)">⭐ 1ª Calidad</button>
+        <button class="cb" id="btn-2q" onclick="setCalidad(2)">2ª Calidad</button>
+      </div>
+      <div class="ci q1" id="cal-info"><strong>1ª Calidad:</strong> precio según tarifa base (ancho × espesor)</div>
+    </div>
+    <div id="pm-box" class="pi" style="display:none">
+      <div class="pl" id="pm-lbl">📋 Precio de lista</div>
+      <div id="pm-val" style="font-size:17px;font-weight:800"></div>
+    </div>
+    <!-- Precio personalizado toggle -->
+    <div class="tw">
+      <div class="tog" id="tog-precio" onclick="togglePrecioOvr()"><div class="tok" id="tok-precio"></div></div>
+      <label onclick="togglePrecioOvr()">Precio de lista personalizado</label>
+    </div>
+    <div id="precio-ovr-wrap" style="margin-top:10px;display:none">
+      <div class="lbl">Precio de lista (€/m³)</div>
+      <input type="number" id="inp-precio-ovr" inputmode="decimal" placeholder="ej. 232,50" oninput="calc()"/>
+    </div>
+    <!-- Tariff table -->
+    <div style="margin-top:14px;border-top:1px dashed var(--bdr2);padding-top:12px">
+      <div class="lbl" style="margin-bottom:8px">📋 Tarifas base — 1ª Calidad</div>
+      <table class="ttbl">
+        <thead><tr><th>Ancho (mm)</th><th>Espesor (mm)</th><th>€/m³</th></tr></thead>
+        <tbody>
+          <tr id="tr-252"><td>50 – 99</td><td>14 – 18</td><td>252,00</td></tr>
+          <tr id="tr-242"><td>100 – 200</td><td>14 – 18</td><td>242,00</td></tr>
+          <tr id="tr-232"><td>50 – 200</td><td>19 – 50</td><td>232,50</td></tr>
+          <tr id="tr-220"><td>50 – 200</td><td>51 – 100</td><td>220,50</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. CARACTERÍSTICAS -->
+  <div class="sec">
+    <div class="sh"><div class="ico">🏷️</div><span class="ttl">3. Características del producto</span><div class="sl"></div></div>
+    <div class="cg">
+      <div class="cc cc-full" id="cc-seca" onclick="toggleCheck('seca')">
+        <div><div class="cbox" id="cbox-seca" style="border-color:#cbd5e0"></div><span class="clbl">Secado H&lt;12%</span></div>
+        <div id="seca-opts" style="display:none;margin-top:8px;margin-left:25px" onclick="event.stopPropagation()">
+          <div style="display:flex;gap:8px">
+            <div class="cop ap" id="seca-lt" onclick="setSecado('lt')">≤30 mm · +40 €/m³</div>
+            <div class="cop" id="seca-gt" onclick="setSecado('gt')">&gt;&nbsp;30 mm · +25 €/m³</div>
+          </div>
+        </div>
+        <div class="cprm" id="cp-seca">≤30mm: +40 €/m³ · &gt;30mm: +25 €/m³</div>
+      </div>
+      <div class="cc" id="cc-term" onclick="toggleCheck('term')">
+        <div><div class="cbox" id="cbox-term" style="border-color:#cbd5e0"></div><span class="clbl">Trat. térmico</span></div>
+        <div class="cprm" id="cp-term">+6,00 €/m³</div>
+      </div>
+      <div class="cc" id="cc-mec" onclick="toggleCheck('mec')">
+        <div><div class="cbox" id="cbox-mec" style="border-color:#cbd5e0"></div><span class="clbl">Mecanizada</span></div>
+        <div class="cprm" id="cp-mec">+30,00 €/m³</div>
+      </div>
+      <div class="cc" id="cc-desc" onclick="toggleCheck('desc')">
+        <div><div class="cbox" id="cbox-desc" style="border-color:#cbd5e0"></div><span class="clbl">Dto. cantidad</span></div>
+        <div class="cprm" id="cp-desc">−5% sobre precio base</div>
+      </div>
+      <div class="cc cc-full" id="cc-cert" onclick="toggleCheck('cert')">
+        <div><div class="cbox" id="cbox-cert" style="border-color:#cbd5e0"></div><span class="clbl">Madera certificada</span></div>
+        <div id="cert-sel" style="display:none" onclick="event.stopPropagation()">
+          <div class="cert-ops">
+            <div class="cop ap" id="cop-pefc" onclick="setCert('pefc')">PEFC · +4 €/m³</div>
+            <div class="cop" id="cop-fsc" onclick="setCert('fsc')">FSC · +9 €/m³</div>
+          </div>
+        </div>
+        <div class="cprm" id="cp-cert">PEFC: +4 €/m³ · FSC: +9 €/m³</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. COSTES -->
+  <div class="sec">
+    <div class="sh"><div class="ico">⚙️</div><span class="ttl">4. Parámetros de coste</span><div class="sl"></div></div>
+    <div style="padding:9px 12px;background:#fffaf0;border:1px solid #fbd38d;border-radius:var(--rsm);font-size:11px;color:#c05621;margin-bottom:10px">
+      ⚡ CV y CF cargados automáticamente según ancho y espesor
+    </div>
+    <div class="g2">
+      <div>
+        <div class="lbl">CV (€/m³) <span style="color:var(--gl);font-size:10px">● auto</span></div>
+        <input type="number" id="inp-cv" step="0.01" placeholder="Introduce ancho y espesor" readonly style="background:var(--sur2);color:var(--t2)"/>
+      </div>
+      <div>
+        <div class="lbl">CF (€/m³) <span style="color:var(--gl);font-size:10px">● auto</span></div>
+        <input type="number" id="inp-cf" step="0.01" placeholder="Introduce ancho y espesor" readonly style="background:var(--sur2);color:var(--t2)"/>
+      </div>
+    </div>
+    <div id="cost-chip" style="display:none;margin-top:10px">
+      <span style="display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;background:#fff7e6;border:1px solid #fbd38d;font-size:12px;gap:6px;font-weight:600">
+        <span style="color:#c05621">Coste total</span><span style="color:#c05621" id="cost-total">—</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- 5. REVISIÓN DE PRECIO -->
+  <div class="sec" id="sec-revision">
+    <div class="sh"><div class="ico">📈</div><span class="ttl">5. Revisión de Precio de Venta</span><div class="sl"></div></div>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:12px;line-height:1.6">
+      Aplica un porcentaje de subida o bajada al precio de venta final (sin afectar al transporte). Una vez aplicada, la casilla queda bloqueada con la fecha y se genera una nueva para futuras revisiones.
+    </div>
+    <div id="revisiones-wrap"></div>
+    <button class="btn-add" onclick="addRevision()" id="btn-add-revision" style="margin-top:8px">+ Nueva revisión de precio</button>
+  </div>
+
+</div><!-- /left -->
+
+<!-- ══════════════ PANEL DERECHO ══════════════ -->
+<div id="right" class="panel">
+  <div class="phdr"><h2 style="font-size:15px;color:var(--gd)">Oferta de precio · Sonae Arauco Cuéllar</h2><p id="pdate" style="font-size:12px;color:var(--t2);margin-top:3px"></p></div>
+  <div class="pparams" id="pparams"></div>
+  <div id="rlbl">Resultado del cálculo</div>
+  <div id="rempty"><div class="big">📊</div><p>Rellena el formulario para ver el precio y la rentabilidad del producto.</p></div>
+  <div id="rerr" style="display:none;background:#fff5f5;border:1.5px solid #fc8181;border-radius:10px;padding:14px;color:#c53030;font-size:13px;white-space:pre-line"></div>
+  <div id="rcontent">
+    <div id="gw"><canvas id="gc" width="180" height="100"></canvas><div id="gval"></div><div id="gsub">EBITDA</div></div>
+    <div class="pc pcm" style="margin-top:12px">
+      <div class="pl" style="color:var(--gd)">💰 Precio sin transporte</div>
+      <div><span class="pv" id="pvp-sin" style="color:var(--gd)"></span><span class="pu" style="color:var(--gm)">€/m³</span></div>
+    </div>
+    <div class="pc pcs">
+      <div class="pl" style="color:var(--t2)">🚚 Precio con transporte</div>
+      <div class="ps" id="trans-sub" style="color:var(--t3)"></div>
+      <div><span class="pv" id="pvp-con" style="color:var(--t1)"></span><span class="pu" style="color:var(--t2)">€/m³</span></div>
+    </div>
+    <div class="db"><div class="dt">Desglose de precio</div><div id="drows"></div></div>
+    <!-- Impacto longitud -->
+    <div class="ib" id="libox" style="display:none">
+      <div class="il" id="li-title">Impacto por Longitud</div>
+      <div id="li-rows"></div>
+    </div>
+    <div class="ib">
+      <div class="il">Margen de Contribución</div>
+      <div class="ir"><span>MC €/m³</span><span id="mc-val" class="mn"></span></div>
+      <div class="ir"><span>MC %</span><span id="mc-pct" class="mn"></span></div>
+    </div>
+    <div class="ib">
+      <div class="il">EBITDA unitario</div>
+      <div class="ir"><span>EBITDA €/m³</span><span id="eb-val" class="mn"></span></div>
+      <div class="ir"><span>EBITDA %</span><span id="eb-pct" class="mn"></span></div>
+    </div>
+    <div class="ib">
+      <div class="il">Volumen del producto</div>
+      <div id="vol-info" style="font-size:12px;color:var(--t2);line-height:1.7"></div>
+    </div>
+    <div class="ib" id="epbox" style="display:none">
+      <div class="il" style="color:var(--gd)">📦 EBITDA Total del Pedido</div>
+      <div class="ir"><span>Volumen total</span><span id="ep-vol" class="mn" style="color:var(--gd)">—</span></div>
+      <div class="ir"><span>EBITDA €/m³</span><span id="ep-m3" class="mn" style="color:var(--gd)">—</span></div>
+      <div style="border-top:1px solid var(--gli);margin:8px 0"></div>
+      <div class="ir"><span style="font-weight:700;font-size:13px;color:var(--gd)">EBITDA total</span><span id="ep-tot" class="mn" style="color:var(--gd);font-size:18px;font-weight:800">—</span></div>
+    </div>
+    <button class="pbtn" onclick="window.print()">🖨️ Imprimir / Exportar PDF</button>
+  </div>
+</div>
+</div><!-- /wrap -->
+
+<script src="app.js"></script>
+</body>
+</html>
